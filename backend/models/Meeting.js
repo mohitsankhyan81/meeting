@@ -2,9 +2,9 @@ const mongoose = require("mongoose");
 
 const meetingSchema = new mongoose.Schema(
   {
-    meetingId: { type: String, required: true, unique: true },
-    title: { type: String, required: true },
-    hostName: { type: String, required: true },
+    meetingId: { type: String, required: true, unique: true, index: true },
+    title: { type: String, required: true, trim: true },
+    hostName: { type: String, required: true, trim: true },
     passwordHash: { type: String, required: true },
     startTime: { type: Date, required: true },
     endTime: { type: Date, required: true },

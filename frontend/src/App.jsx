@@ -9,6 +9,7 @@ export default function App() {
         <Route path="/" element={<Navigate to="/create" replace />} />
         <Route path="/create" element={<CreateMeeting />} />
         <Route path="/join/:id" element={<JoinMeeting />} />
+        <Route path="*" element={<Navigate to="/create" replace />} />
       </Routes>
     </BrowserRouter>
   );

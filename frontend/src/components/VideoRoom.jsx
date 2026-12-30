@@ -69,7 +69,7 @@ export default function VideoRoom({ meetingId, token, myName }) {
         if (pc.connectionState === "connected") {
           setStatus("Connected");
         } else if (pc.connectionState === "failed") {
-          setError("Network/NAT block ho gaya (TURN server chahiye)");
+          setError("Peer connection fail hua (firewall/NAT — TURN server chahiye)");
         }
       };
 
@@ -111,7 +111,11 @@ export default function VideoRoom({ meetingId, token, myName }) {
               setError(res?.error || "Room join nahi ho paya");
               return;
             }
-            setStatus(res.peers?.length ? "Client se connect ho raha hai..." : "Client ka wait ho raha hai...");
+            setStatus(
+              res.peers?.length
+                ? "Client se connect ho raha hai..."
+                : "Client ka wait ho raha hai..."
+            );
 
             for (const p of res.peers || []) {
               const pc = getOrCreatePeer(p.peerId, p.name, stream);
@@ -167,13 +171,13 @@ export default function VideoRoom({ meetingId, token, myName }) {
           syncRemotes();
         });
 
-        socket.on("connect_error", () => {
-          setError("Socket server connect nahi ho pa raha (port 5000 check karo)");
+        socket.on("connect_error", (err) => {
+          setError(err?.message || "Signaling server se connect nahi ho paya");
         });
 
         socket.connect();
       } catch {
-        setError("Camera ya mic permission allow karo");
+        setError("Camera ya microphone permission allow karo");
       }
     })();
 
@@ -214,7 +218,9 @@ export default function VideoRoom({ meetingId, token, myName }) {
       <header className="sticky top-0 z-10 backdrop-blur-md bg-[#080808]/80 border-b border-white/10 px-6 py-4 flex items-center justify-between">
         <div>
           <h1 className="text-base font-semibold tracking-tight">Room #{meetingId}</h1>
-          <p className="text-xs text-zinc-400">{status} · {totalTiles} connected</p>
+          <p className="text-xs text-zinc-400">
+            {status} · {totalTiles} connected
+          </p>
         </div>
         <span className="inline-flex items-center gap-2 text-xs px-3 py-1 rounded-full bg-white/5 border border-white/10">
           <span className="h-2 w-2 rounded-full bg-emerald-400" />
